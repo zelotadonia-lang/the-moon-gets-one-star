@@ -13,6 +13,7 @@ ENTRY = "One star. Four billion years old and still no atmosphere, no water, no 
 def main():
     text = ENTRY
     assert 1 <= len(text) <= 120, "entry must be 1-120 characters"
+    assert "\n" not in text and text == text.strip(), "entry must be one line, no leading/trailing space"
     out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
